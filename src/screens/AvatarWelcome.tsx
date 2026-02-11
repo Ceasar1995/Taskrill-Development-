@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Audio } from 'expo-av'; 
 import { 
   View, 
   Text, 
@@ -9,7 +10,7 @@ import {
   Animated // 1. Import Animated
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { ALLPRESET_AVATARS } from '../constants/Avatars';
+import { ALLPRESET_AVATARS, AVATAR_SOUNDS } from '../constants/Avatars';
 import { useUserStore } from '../store/userStore';
 
 const { width } = Dimensions.get('window');
@@ -17,14 +18,22 @@ const { width } = Dimensions.get('window');
 export default function AvatarConfirmationScreen({ navigation }: any) {
   //const { avatarId, username } = useUserStore();
   const user = useUserStore((state) => state.user);
+    const [sound, setSound] = useState<Audio.Sound | null>(null);
+    const avatarId = useUserStore((state)=>state.avatarId)
+
+    console.log('current user:', user)
+    console.log('current  avatarid', avatarId)
   
-  const selectedAvatar = ALLPRESET_AVATARS.find((a) => a.id === user?.avatarId);
+  const selectedAvatar = ALLPRESET_AVATARS.find((a) => a.id === avatarId);
+   const selectedAvatarst = ALLPRESET_AVATARS.find((a) => a.id === user?.avatarId);
 
 
   // Scale starts at 0 (invisible/tiny)
   const scaleAnim = useRef(new Animated.Value(0)).current;
   // Opacity starts at 0
   const opacityAnim = useRef(new Animated.Value(0)).current;
+
+  
 
   useEffect(() => {
     // 3. The Animation Sequence
@@ -47,7 +56,53 @@ export default function AvatarConfirmationScreen({ navigation }: any) {
         }),
       ]),
     ]).start();
-  }, []);
+
+     const playAvatarVoice = async () => {
+      
+      
+      if (!avatarId || !AVATAR_SOUNDS[avatarId]) {
+         console.log('skipping audio')
+        return};
+      console.log('got here under return 2')
+
+      try {
+        await Audio.setAudioModeAsync({
+          playsInSilentModeIOS:true,
+          staysActiveInBackground:false,
+          shouldDuckAndroid:true,
+        })
+         console.log('loading sound for:${avatarId}')
+        const { sound: voiceSound } = await Audio.Sound.createAsync(
+          AVATAR_SOUNDS[avatarId]
+        );
+        setSound(voiceSound);
+         console.log('playing audio now...')
+        await voiceSound.playAsync();
+         console.log('got here under return 3')
+      } catch (error) {
+        console.log("Error playing voice sound", error);
+      }
+    };
+
+    const audioTimeout = setTimeout(() => {
+       console.log('got here under return 5')
+      playAvatarVoice();
+    }, 1500);
+
+        // C. Cleanup: Unload sound if user leaves screen before it finishes
+    return () => {
+      clearTimeout(audioTimeout);
+      if (sound) {
+        sound.unloadAsync();
+      }
+    };
+
+  }, [avatarId]);
+
+     
+
+
+  
 
   return (
     <SafeAreaView style={styles.container}>
@@ -90,7 +145,7 @@ export default function AvatarConfirmationScreen({ navigation }: any) {
                         transform: [{ scale: scaleAnim }] // Applies the Pop
                     }}>
                             
-                        <Text style={styles.title}>Welcome {user?.username}</Text>
+                        <Text style={styles.title}>Welcome {user?.username || 'Legend'}</Text>
                         <Text style={styles.subtitle}>
                         Challenge accepted? Start now and prove you're the Ravyverse legend!
                         </Text>

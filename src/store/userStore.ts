@@ -14,6 +14,7 @@ interface User {
 
 interface UserState {
   user: User | null; // Holds the full object
+  avatarId:string | null;
   isAuthenticated: boolean;
   
   // Actions
@@ -24,6 +25,7 @@ interface UserState {
 
 export const useUserStore = create<UserState>((set) => ({
   user: null,
+  avatarId:null,
   isAuthenticated: false,
 
   setUser: (userData) => set({ 
@@ -31,8 +33,9 @@ export const useUserStore = create<UserState>((set) => ({
     isAuthenticated: true 
   }),
 
-  setAvatar: (avatarId) => set((state) => ({
-    user: state.user ? { ...state.user, avatarId } : null 
+  setAvatar: (id) => set((state) => ({
+    avatarId:id,
+    user: state.user ? { ...state.user, avatarId:id } : null 
   })),
 
   logout: () => set({ user: null, isAuthenticated: false }),

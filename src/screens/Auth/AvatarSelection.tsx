@@ -1,5 +1,7 @@
 
 import React, { useState, useRef } from 'react';
+import { Audio } from 'expo-av';
+
 import { 
   View, 
   Text, 
@@ -15,7 +17,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Plus, Check } from 'lucide-react-native';
 import { useUserStore } from '../../store/userStore';
-import { PRESET_AVATARS } from '../../constants/Avatars';
+import { PRESET_AVATARS, AVATAR_SOUNDS } from '../../constants/Avatars';
 import { getAccessToken } from '../../utils/tokenStorage';
 
 const { width } = Dimensions.get('window');
@@ -26,6 +28,7 @@ const ITEM_SIZE = (width - 48) / COLUMN_COUNT;
 export default function AvatarSelectionScreen({ navigation }: any) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
+  
   const setAvatarStore = useUserStore((state) => state.setAvatar);
 
   
@@ -37,6 +40,33 @@ export default function AvatarSelectionScreen({ navigation }: any) {
   const page3 = PRESET_AVATARS.slice(23);
 
   const pages = [page1, page2, page3];
+
+    const playBlopSound = async () => {
+    try {
+      const { sound } = await Audio.Sound.createAsync(AVATAR_SOUNDS['blop']);
+      await sound.playAsync();
+      
+      // Cleaning it up immediately after it finishes playing
+      sound.setOnPlaybackStatusUpdate((status) => {
+        if (status.isLoaded && status.didJustFinish) {
+          sound.unloadAsync();
+        }
+      });
+    } catch (error) {
+      console.log('Error playing blop sound', error);
+    }
+  };
+
+    const handleSelect = (item: any) => {
+    setSelectedId(item.id);
+    
+    // To Play blop sound for avatars (not the add photo button)
+    if (item.id !== 'add_photo') {
+      playBlopSound();
+    }
+  };
+
+
 
     const handleContinue = async () => {
     if (!selectedId) return;
@@ -108,10 +138,12 @@ export default function AvatarSelectionScreen({ navigation }: any) {
     }
 
     const isSelected = selectedId === item.id;
+
     return (
       <TouchableOpacity 
         key={item.id}
-        onPress={() => setSelectedId(item.id)}
+        onPress={() => handleSelect(item)}
+       // onPress={() => setSelectedId(item.id)}
         activeOpacity={0.8}
         style={styles.gridItem}
       >

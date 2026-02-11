@@ -27,6 +27,8 @@ const Avatar23 = require('./../assets/avatars/Group 286.png');
 const Avatar24 = require('./../assets/avatars/Group 299.jpg');
 const Avatar25 = require('./../assets/avatars/Group 298.jpg');
 
+const BlopSound = require('./../assets/audio/bloop.mp3');
+
 
 
 
@@ -58,10 +60,41 @@ const Avatar23a = require('./../assets/avatars/Group 86.png');
 const Avatar24a = require('./../assets/avatars/Group 99.png');
 const Avatar25a = require('./../assets/avatars/Group 98.png');
 
+export const AVATAR_SOUNDS: Record<string, any> = {
+  'blop': BlopSound,
+  '1': require('./../assets/audio/73.mp3'),
+  '2': require('./../assets/audio/75.mp3'),
+   '3': require('./../assets/audio/75.mp3'),
+    '4': require('./../assets/audio/76.mp3'),
+     '5': require('./../assets/audio/77.mp3'),
+      '6': require('./../assets/audio/85.mp3'),
+       '7': require('./../assets/audio/86.mp3'),
+        '8': require('./../assets/audio/80.mp3'),
+       '9': require('./../assets/audio/90.mp3'),
+        '10': require('./../assets/audio/91.mp3'),
+         '11': require('./../assets/audio/85.mp3'),
+          '12': require('./../assets/audio/93.mp3'),
+           '13': require('./../assets/audio/94.mp3'),
+  '14': require('./../assets/audio/96.mp3'),
+ '15': require('./../assets/audio/94.mp3'),
+ '16': require('./../assets/audio/90.mp3'),
+ '17': require('./../assets/audio/91.mp3'),
+ '18': require('./../assets/audio/92.mp3'),
+ '19': require('./../assets/audio/93.mp3'),
+ '20': require('./../assets/audio/98.mp3'),
+ '21': require('./../assets/audio/87.mp3'),
+ '22': require('./../assets/audio/96.mp3'),
+ '23': require('./../assets/audio/86.mp3'),
+ '24': require('./../assets/audio/98.mp3'),
+ '25': require('./../assets/audio/98.mp3'),
+            
+};
+
+
 
 
 export const PRESET_AVATARS = [
-  { id: '1', source: Avatar1 },
+  { id: '1', source: Avatar1, },
   { id: '2', source: Avatar2 },
   { id: '3', source: Avatar3 },
   { id: '4', source: Avatar4 },
@@ -93,31 +126,34 @@ export const PRESET_AVATARS = [
 
 
 export const ALLPRESET_AVATARS = [
-  { id: '1', source: Avatar1a },
-  { id: '2', source: Avatar2a },
-  { id: '3', source: Avatar3a },
-  { id: '4', source: Avatar4a },
-  { id: '5', source: Avatar5a},
-  { id: '6', source: Avatar6a },
-  { id: '7', source: Avatar7a },
-  { id: '8', source: Avatar8a },
-  { id: '9', source: Avatar9a },
-  { id: '10', source: Avatar10a },
-  { id: '11', source: Avatar11a },
-  { id: '12',source: Avatar12a },
-  { id: '13', source: Avatar13a },
-  { id: '14', source: Avatar14a },
-  { id: '15', source: Avatar15a },
-  { id: '16', source: Avatar16a },
-  { id: '17', source: Avatar17a },
-  { id: '18', source: Avatar18a },
-  { id: '19', source: Avatar19a },
-  { id: '20', source: Avatar20a },
-  { id: '21', source: Avatar21a },
-  { id: '22', source: Avatar22a },
-  { id: '23', source: Avatar23a },
-  { id:'24' ,source :Avatar24a},
-  { id:'25' ,source :Avatar25a},
+
+
+  { id: '1', source: Avatar1a,voiceId: '1' },
+  { id: '2', source: Avatar2a ,voiceId: '2'},
+  { id: '3', source: Avatar3a, voiceId: '3' },
+  { id: '4', source: Avatar4a ,voiceId: '4' },
+  { id: '5', source: Avatar5a, voiceId: 'a5' },
+  { id: '6', source: Avatar6a , voiceId: '6' },
+  { id: '7', source: Avatar7a ,voiceId: '7' },
+  { id: '8', source: Avatar8a ,voiceId: '8' },
+  { id: '9', source: Avatar9a ,voiceId: '9' },
+  { id: '10', source: Avatar10a ,voiceId: '10' },
+  { id: '11', source: Avatar11a ,voiceId: '11' },
+  { id: '12', source: Avatar12a ,voiceId: '12' },
+  { id: '13', source: Avatar13a ,voiceId: '13' },
+  { id: '14', source: Avatar14a ,voiceId: '14' },
+  { id: '15', source: Avatar15a ,voiceId: '15' },
+  { id: '16', source: Avatar16a ,voiceId: '1' },
+  { id: '17', source: Avatar17a ,voiceId: '1' },
+  { id: '18', source: Avatar18a ,voiceId: '1' },
+  { id: '19', source: Avatar19a ,voiceId: '1' },
+  { id: '20', source: Avatar20a ,voiceId: '1' },
+  { id: '21', source: Avatar21a ,voiceId: '1' },
+  { id: '22', source: Avatar22a ,voiceId: '1' },
+  { id: '23', source: Avatar23a ,voiceId: '1' },
+    { id:'24' ,source :Avatar24a,voiceId: '1' },
+   { id:'25' ,source :Avatar25a,voiceId: '1' },
+  
   
 ];
 

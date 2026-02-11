@@ -28,6 +28,7 @@ export default function RegisterScreen({ navigation }: any) {
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [passwordErrors, setPasswordErrors] = useState<string[]>([]); 
+   const setUser = useUserStore((state) => state.setUser); 
 
 
     // 1. Password Validation Helper
@@ -125,6 +126,10 @@ export default function RegisterScreen({ navigation }: any) {
 
                 if (tokens?.accessToken && tokens?.refreshToken) {
           await saveTokens(tokens.accessToken, tokens.refreshToken);
+        }
+
+        if(user){
+          setUser(user)
         }
 
          Alert.alert("Account created successfully", " Please verify your email and phone to unlock all features.");
