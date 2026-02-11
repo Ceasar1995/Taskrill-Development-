@@ -21,10 +21,19 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.abulkhoir.taskrill"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "ed8917f3-dbb1-4e6b-956e-3f45bfc674de"
+      }
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
   }
 }
